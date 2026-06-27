@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Chapters & Coffee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="shortcut icon" href="../assests/favicon.ico" />
+</head>
+
+<body class="bg-cover bg-center bg-no-repeat min-h-screen flex flex-col font-sans"
+  style="background-image: url('../assests/loginimg.jpeg')">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between px-6 py-4 bg-[#3d2b1f] shadow-md sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-[#EFE1D1]">Chapters & Coffee</h1>
+    <nav class="space-x-6 text-sm text-[#EFE1D1] font-semibold">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="event.html">Event</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow flex items-center justify-center px-4 mt-12 mb-12">
+    <!-- 👆 mt-12 = space below header, mb-12 = space above footer -->
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
+      <h2 class="text-3xl font-bold text-[#4b2e2e] mb-6 text-center">Welcome Back</h2>
+      <form class="space-y-5">
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+          <input type="email" id="email" name="email" required
+            class="w-full px-4 py-2 mt-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c49a6c]" />
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+          <input type="password" id="password" name="password" required
+            class="w-full px-4 py-2 mt-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c49a6c]" />
+        </div>
+        <button type="submit"
+          class="w-full py-2 px-4 bg-[#6b4c3b] text-white rounded-lg hover:bg-[#553b2f] transition">
+          Login
+        </button>
+      </form>
+      <p class="mt-4 text-center text-sm text-gray-600">
+        Don’t have an account?
+        <a href="register.html" class="text-[#c49a6c] hover:underline">Register here</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#3d2b1f] text-[#EFE1D1] py-6 px-4 text-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+      <!-- Contact Info -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Chapters & Coffee</h4>
+        <p>C-27, Rosewood Lane</p>
+        <p>Saket Community Market,</p>
+        <p>New Delhi - 110017</p>
+        <p>+91 98765 43210</p>
+        <p>
+          <a href="mailto:chaptersandcoffeecafe@gmail.com" class="hover:underline">
+            chaptersandcoffeecafe@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+        <ul class="space-y-1">
+          <li><a href="menu.html" class="hover:underline">Menu</a></li>
+          <li><a href="event.html" class="hover:underline">Events</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+          <li><a href="faq.html" class="hover:underline">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Follow Us</h4>
+        <p>
+          <a href="https://www.instagram.com/chapterscoffeecafe" target="_blank" class="hover:underline">
+            Instagram
+          </a>
+          <span class="mx-1">|</span>
+          <a href="https://www.facebook.com/profile.php?id=61578156358089" target="_blank" class="hover:underline">
+            Facebook
+          </a>
+        </p>
+      </div>
+    </div>
+    <p class="text-center mt-4 text-white">&copy; 2025 Chapters & Coffee. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!email || !password) {
+        alert("Both email and password are required!");
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:5000/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem("token", data.token);
+          alert("Login successful!");
+          window.location.href = "index.html";
+        } else {
+          alert("Login failed: " + data.message);
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Something went wrong. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

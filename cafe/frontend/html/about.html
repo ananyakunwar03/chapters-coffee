@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | Chapters & Coffee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="shortcut icon" href="../assests/favicon.ico" />
+</head>
+<body class="bg-[#f9f3ef] text-[#3d2b1f]">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between px-6 py-4 bg-[#3d2b1f] shadow-md sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-[#EFE1D1]">Chapters & Coffee</h1>
+    <nav class="space-x-6 text-sm text-[#EFE1D1] font-semibold flex items-center">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="dashboard.html" id="dashboardLink" class="hidden">Dashboard</a>
+      <a href="event.html">Event</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+
+      <!-- Login/Dashboard toggle -->
+      <a href="login.html" id="loginLink"
+        class="px-3 py-1 bg-[#EFE1D1] text-[#3d2b1f] rounded-lg hover:bg-[#d9c4a9]">Login</a>
+      <button id="logoutBtn"
+        class="hidden bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-1 rounded-full transition">
+        Logout
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section
+    style="background-image: url('../assests/aboutimg.jpg'); background-size: 140%;"
+    class="bg-cover bg-center text-white py-28 text-center px-4">
+    <h2 class="text-6xl font-bold mb-6">Our Story</h2>
+    <p class="text-xl mb-4">Chapters & Coffee is more than just a café — it’s a space for stories, comfort, and
+      connection. Founded in 2023, we started as a dream to create a cozy corner where great coffee and great
+      conversations meet.</p>
+    <p class="text-xl mb-4">Our team of passionate baristas and bakers are dedicated to delivering freshly brewed coffee
+      and handmade treats that bring joy with every bite. Whether you’re stopping by for a solo reading session or a
+      catch-up with friends, we’re here to make it special.</p>
+    <p class="text-xl">Come write your next chapter with us — one cup at a time.</p>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="bg-[#3d2b1f] text-[#EFE1D1] py-6 px-4 text-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+      <!-- Contact Info -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Chapters & Coffee</h4>
+        <p>C-27, Rosewood Lane</p>
+        <p>Saket Community Market,</p>
+        <p>New Delhi - 110017</p>
+        <p>+91 98765 43210</p>
+        <p>
+          <a href="mailto:chaptersandcoffeecafe@gmail.com" class="hover:underline">
+            chaptersandcoffeecafe@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+        <ul class="space-y-1">
+          <li><a href="menu.html" class="hover:underline">Menu</a></li>
+          <li><a href="event.html" class="hover:underline">Events</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+          <li><a href="faq.html" class="hover:underline">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Follow Us</h4>
+        <p>
+          <a href="https://www.instagram.com/chapterscoffeecafe" target="_blank" class="hover:underline">
+            Instagram
+          </a>
+          <span class="mx-1">|</span>
+          <a href="https://www.facebook.com/profile.php?id=61578156358089" target="_blank" class="hover:underline">
+            Facebook
+          </a>
+        </p>
+      </div>
+    </div>
+    <p class="text-center mt-4 text-white">&copy; 2025 Chapters & Coffee. All rights reserved.</p>
+  </footer>
+
+  <!-- Header Script -->
+  <script>
+    const token = localStorage.getItem("token");
+    const loginLink = document.getElementById("loginLink");
+    const dashboardLink = document.getElementById("dashboardLink");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (token) {
+      loginLink.classList.add("hidden");
+      dashboardLink.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+    } else {
+      loginLink.classList.remove("hidden");
+      dashboardLink.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+</html>

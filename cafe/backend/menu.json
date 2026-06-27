@@ -1,0 +1,94 @@
+[
+  {
+    "chapter": "☕ Chapter 1: Beverages",
+    "image": "coffee2.img.jpeg",
+    "items": [
+      {"name": "The Mocha Memories", "price": 170},
+      {"name": "Espresso express", "price": 120},
+      {"name": "The latte lire", "price": 160},
+      {"name": "The Cappuccino Chapter", "price": 150},
+      {"name": "Cold Brew", "price": 180},
+      {"name": "Masala Chai Manuscript", "price": 100},
+      {"name": "Earl Grey Elegy", "price": 110},
+      {"name": "Herbal harmony", "price": 120}
+    ]
+  },
+  {
+    "chapter": "🍰 Chapter 2: Light Bites",
+    "image": "nachosimg.jpeg",
+    "items": [
+      {"name": "Grilled Cheese Chronicle", "price": 140},
+      {"name": "Cheese Pages (grilled cheese toast)", "price": 150},
+      {"name": "Nachos Pages", "price": 159},
+      {"name": "Fairy Tale Fries", "price": 99},
+      {"name": "Paneer Puff", "price": 110},
+      {"name": "Veg tortilla rolls", "price": 120},
+      {"name": "Bruschetta", "price": 180},
+      {"name": "Herbed Facaccia Bites", "price": 200},
+      {"name": "Spinach & cheese croissant", "price": 150},
+      {"name": "Falafel Pockets", "price": 140}
+    ]
+  },
+  {
+    "chapter": "🥐 Chapter 3: Healthy Reads",
+    "image": "fruitplatter.img.jpeg",
+    "items": [
+      {"name": "The Garden of green salad", "price": 230},
+      {"name": "Fruit Fables Platter", "price": 130},
+      {"name": "Avacado chapter toast", "price": 210},
+      {"name": "Readers Rainbow Bowl", "price": 230},
+      {"name": "Energy bars", "price": 120},
+      {"name": "Granola Yogurt Parfait", "price": 180},
+      {"name": "Hummus with Pita", "price": 200},
+      {"name": "Greek salad Cup", "price": 140},
+      {"name": "Chia seed pudding", "price": 170}
+    ]
+  },
+  {
+    "chapter": "🍰 Chapter 4: Sweet Ending",
+    "image": "brownie.img.jpeg",
+    "items": [
+      {"name": "Brownie Bookmark", "price": 150},
+      {"name": "Cheesecake Chapters", "price": 200},
+      {"name": "Chocolate Lava Lovestory", "price": 160},
+      {"name": "Velvet Verse (Red Velvet Cake)", "price": 230},
+      {"name": "Cookie and Classics", "price": 90},
+      {"name": "Mini Pancake Plots", "price": 100},
+      {"name": "Muffins", "price": 150},
+      {"name": "Banana bread slice", "price": 120},
+      {"name": "Opera Pastry", "price": 170},
+      {"name": "Carrot cake", "price": 180}
+    ]
+  },
+  {
+    "chapter": "📖 Chapter 5: Bonus Chapter",
+    "image": "masala chai + avocado toast.jpeg",
+    "items": [
+      {"name": "The Mocha Memories + Fairy Tale Fries", "price": 310},
+      {"name": "Masala Chai Manuscript + Avocado Chapter Toast", "price": 390},
+      {"name": "The Cappuccino Chapter + Cheesecake Chapter", "price": 320},
+      {"name": "Velvet Verse (Red Velvet Cake)", "price": 230},
+      {"name": "Avacado toast + Brownie", "price": 200},
+      {"name": "Puff + Herbal harmony + Cookie", "price": 250},
+      {"name": "Cold brew + Muffin", "price": 210},
+      {"name": "Grilled cheese toast + Mini pancake plots", "price": 240},
+      {"name": "Latte + Grilled chese chronical", "price": 220}
+    ]
+  },
+  {
+    "chapter": "✨ Additional (Extras)",
+    "image": "almond milk.jpeg",
+    "items": [
+      {"name": "Add Espresso Shot", "price": 40},
+      {"name": "Oat/Almond Milk", "price": 30},
+      {"name": "Flavored Syrups (Caramel/Vanilla/Hazelnut)", "price": 20},
+      {"name": "Gelato cups", "price": 50},
+      {"name": "Affogato", "price": 30},
+      {"name": "Mediterranean Platter", "price": 30},
+      {"name": "Cheese platter(Mini)", "price": 40},
+      {"name": "Matcha latte", "price": 40},
+      {"name": "Kashmiri Kahwa", "price": 40},
+      {"name": "Panna cotta", "price": 20}
+    ]
+  }
+]

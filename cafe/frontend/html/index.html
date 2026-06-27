@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapters & Coffee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="shortcut icon" href="../assests/favicon.ico" />
+  </head>
+  <body class="bg-white text-gray-800 font-sans">
+    <!-- Header -->
+    <header class="flex items-center justify-between px-6 py-4 bg-[#3d2b1f] shadow-md sticky top-0 z-50">
+      <h1 class="text-2xl font-bold text-[#EFE1D1]">Chapters & Coffee</h1>
+      <nav class="space-x-6 text-sm text-[#EFE1D1] font-semibold flex items-center">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="dashboard.html" id="dashboardLink" class="hidden">Dashboard</a>
+        <a href="event.html">Event</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQ</a>
+
+        <!-- Login/Dashboard toggle -->
+        <a href="login.html" id="loginLink" 
+           class="bg-[#EFE1D1] text-[#3d2b1f] px-3 py-1 rounded-lg hover:bg-[#c49a6c] hover:text-white transition">
+          Login
+        </a>
+        <button id="logoutBtn" 
+                class="hidden bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-1 rounded-full transition">
+          Logout
+        </button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      style="background-image: url('../assests/bannerimg.jpeg')"
+      class="bg-cover bg-center text-white py-28 text-center px-4"
+    >
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-4 drop-shadow">
+        Where Books Meet Brews
+      </h2>
+      <p class="text-lg md:text-xl mb-6 drop-shadow">Sip, Read, Repeat</p>
+    </section>
+
+    <!-- About us -->
+    <section class="px-6 py-1 mt-8">
+      <h2 class="text-3xl font-bold text-center text-[#4B2E1A] mb-4">
+        Our Specialties
+      </h2>
+      <p class="text-center text-gray-600 max-w-xl mx-auto mb-10">
+        From handcrafted brews to cozy corners filled with books, we bring you a
+        cafe experience like no other.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Fresh Brewed Coffee -->
+        <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-brown-700 text-center">
+          <div class="flex justify-center mb-3">
+            <!-- Cup Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-[#5D3A00]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 01-5 5H8a5 5 0 01-5-5V8h15zM19 12a1 1 0 000-2h-1v2h1z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-[#5D3A00]">Fresh Brewed Coffee</h3>
+          <p class="text-sm text-gray-600">
+            Sourced from organic farms and roasted in-house.
+          </p>
+        </div>
+
+        <!-- Book Nook -->
+        <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-orange-500 text-center">
+          <div class="flex justify-center mb-3">
+            <!-- Book Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 4a2 2 0 00-2 2v13.5a.5.5 0 00.76.429L8 18l3.24 1.929a.5.5 0 00.76-.429V6a2 2 0 00-2-2H6z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-orange-600">Book Nook</h3>
+          <p class="text-sm text-gray-600">
+            Grab a book from our curated shelf while you sip.
+          </p>
+        </div>
+
+        <!-- Events & Open Mics -->
+        <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-yellow-400 text-center">
+          <div class="flex justify-center mb-3">
+            <!-- Microphone Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zM19 11a7 7 0 01-14 0H3a9 9 0 0018 0h-2zM10 21h4v-2h-4v2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-yellow-600">Events & Open Mics</h3>
+          <p class="text-sm text-gray-600">
+            Live readings, poetry nights, and more every weekend.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="text-center py-16 bg-white">
+      <h3 class="text-xl font-bold text-[#4B2E16] mb-4">Stay Updated</h3>
+      <p class="text-black mb-6">Subscribe to get updates about events and offers.</p>
+      <form id="newsletterForm" class="flex-col items-center flex gap-2">
+        <input type="email" id="newsletterEmail" placeholder="Your Email" required
+          class="w-[300px] border border-gray-300 px-4 py-2 rounded"/>
+        <button type="submit"
+          class="bg-[#3d2b1f] text-[#EFE1D1] px-4 py-2 rounded hover:bg-[#c49a6c] hover:text-white transition">
+          Subscribe
+        </button>
+      </form>
+
+      <!-- Confirmation Modal -->
+      <div id="confirmationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg shadow-lg text-center max-w-sm w-full">
+          <h4 class="text-xl font-bold text-[#3d2b1f] mb-2">🎉 Thank You!</h4>
+          <p class="text-gray-600">You’ve successfully subscribed.</p>
+          <button onclick="closeModal()" class="mt-4 bg-[#3d2b1f] text-[#EFE1D1] px-4 py-2 rounded hover:bg-[#c49a6c]">
+            Close
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#3d2b1f] text-[#EFE1D1] py-6 px-4 text-sm">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+        <!-- Contact Info -->
+        <div>
+          <h4 class="font-bold text-lg mb-2">Chapters & Coffee</h4>
+          <p>C-27, Rosewood Lane</p>
+          <p>Saket Community Market,</p>
+          <p>New Delhi - 110017</p>
+          <p>+91 98765 43210</p>
+          <p>
+            <a href="mailto:chaptersandcoffeecafe@gmail.com" class="hover:underline">
+              chaptersandcoffeecafe@gmail.com
+            </a>
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+          <ul class="space-y-1">
+            <li><a href="menu.html" class="hover:underline">Menu</a></li>
+            <li><a href="event.html" class="hover:underline">Events</a></li>
+            <li><a href="contact.html" class="hover:underline">Contact</a></li>
+            <li><a href="faq.html" class="hover:underline">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div>
+          <h4 class="font-bold text-lg mb-2">Follow Us</h4>
+          <p>
+            <a href="https://www.instagram.com/chapterscoffeecafe" target="_blank" class="hover:underline">
+              Instagram
+            </a>
+            <span class="mx-1">|</span>
+            <a href="https://www.facebook.com/profile.php?id=61578156358089" target="_blank" class="hover:underline">
+              Facebook
+            </a>
+          </p>
+        </div>
+      </div>
+      <p class="text-center mt-4 text-white">&copy; 2025 Chapters & Coffee. All rights reserved.</p>
+    </footer>
+
+    <!-- JS -->
+    <script>
+      // Newsletter
+      const form = document.getElementById("newsletterForm");
+      const modal = document.getElementById("confirmationModal");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("newsletterEmail").value;
+        try {
+          const res = await fetch("http://localhost:5000/api/newsletter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+          });
+          if (res.ok) {
+            modal.classList.remove("hidden");
+            form.reset();
+          } else {
+            alert("Subscription failed!");
+          }
+        } catch (error) {
+          console.error(error);
+          alert("Error connecting to server.");
+        }
+      });
+      function closeModal() {
+        modal.classList.add("hidden");
+      }
+
+      // Header toggle
+      const token = localStorage.getItem("token");
+      const loginLink = document.getElementById("loginLink");
+      const dashboardLink = document.getElementById("dashboardLink");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (token) {
+        loginLink.classList.add("hidden");
+        dashboardLink.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+      } else {
+        loginLink.classList.remove("hidden");
+        dashboardLink.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("token");
+        window.location.href = "login.html";
+      });
+    </script>
+  </body>
+</html>

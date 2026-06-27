@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event - Chapters & Coffee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="shortcut icon" href="../assests/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-white text-gray-800 font-sans">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between px-6 py-4 bg-[#3d2b1f] shadow-md sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-[#EFE1D1]">Chapters & Coffee</h1>
+    <nav class="space-x-6 text-sm text-[#EFE1D1] font-semibold">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="dashboard.html" id="dashboardLink" class="hidden">Dashboard</a>
+      <a href="event.html">Event</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+
+      <!-- Login/Dashboard toggle -->
+      <a href="login.html" id="loginLink"
+        class="px-3 py-1 bg-[#EFE1D1] text-[#3d2b1f] rounded-lg hover:bg-[#d9c4a9]">Login</a>
+  
+      <button id="logoutBtn" class="hidden bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-1 rounded-full transition">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center">
+    <div class="absolute inset-0">
+      <img src="/frontend/assests/eimg.jpg" alt="Cafe event background" class="w-full h-full object-cover brightness-75">
+    </div>
+    <div class="relative max-w-3xl mx-auto text-left px-6 text-white">
+      <h2 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+        Join Us for Chapters & Coffee Events!
+      </h2>
+      <a href="contact.html" class="inline-block border border-white px-6 py-3 rounded-full text-lg font-medium hover:bg-white hover:text-black transition">
+        Join event →
+      </a>
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="bg-[#faf5ef] py-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-extrabold text-[#4b2e2b] mb-4">Upcoming Events</h2>
+      <p class="text-gray-700 max-w-2xl mx-auto mb-12">
+        Explore our exciting lineup of upcoming events, from coffee tastings to live music performances. Join us for unforgettable moments!
+      </p>
+
+      <!-- Event 1 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+        <div><img src="../assests/event1.jpg" alt="Coffee Tasting Event" class="rounded-lg shadow-lg max-h-80 w-full object-cover"></div>
+        <div class="text-left">
+          <span class="inline-block border border-yellow-400 text-yellow-600 px-4 py-1 rounded-full mb-3 text-sm font-medium">Event Date: September 28, 2025</span>
+          <h3 class="text-lg text-gray-600 mb-1">Coffee Tasting Journey</h3>
+          <h2 class="text-3xl font-extrabold text-[#4b2e2b] mb-4">A Battle of Coffee Creativity</h2>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            Delve into a world of diverse and exotic flavors as you explore our culinary offerings...
+          </p>
+          <button onclick="openReserveModal('event1')"
+            class="inline-flex items-center bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-6 py-3 rounded-full shadow-md transition">
+            Reserve Your Seat
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Event 2 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+        <div class="bg-[#f7f1e7] p-8 rounded-lg">
+          <span class="inline-block border border-yellow-500 text-yellow-600 px-4 py-1 rounded-full mb-3 text-sm font-medium">Event Date: October 25, 2025</span>
+          <h3 class="text-lg text-gray-600 mb-1">Book Reading Evening</h3>
+          <h2 class="text-4xl font-extrabold text-[#4b2e2b] mb-6" style="font-family: 'Merriweather', serif;">An Evening with Stories & Coffee</h2>
+          <p class="text-gray-600 mb-6">Join us for an intimate book reading session...</p>
+          <button onclick="openReserveModal('event2')" class="inline-flex items-center bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-6 py-3 rounded-full shadow-md transition">
+            Reserve Your Seat
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+        <div><img src="../assests/event2.jpg" alt="Book Reading Event" class="rounded-lg shadow-lg h-64 w-full object-cover"></div>
+      </div>
+
+      <!-- Event 3 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div><img src="../assests/event3.jpg" alt="Harry Potter Reading Event" class="rounded-lg shadow-lg h-64 w-full object-cover"></div>
+        <div class="bg-[#f7f1e7] p-8 rounded-lg shadow-md">
+          <span class="inline-block border border-yellow-500 text-yellow-600 px-4 py-1 rounded-full mb-3 text-sm font-medium">Special Event • November 14, 2025</span>
+          <h3 class="text-lg text-gray-600 mb-1">Magical Night at the Café</h3>
+          <h2 class="text-4xl font-extrabold text-[#4b2e2b] mb-6" style="font-family: 'Merriweather', serif;">Harry Potter Reading Marathon</h2>
+          <p class="text-gray-700 mb-6">Celebrate the wizarding world with us...</p>
+          <ul class="list-disc list-inside text-gray-700 mb-6">
+            <li>📖 Live Harry Potter book readings</li>
+            <li>⚡ Trivia & cosplay contest</li>
+            <li>☕ Butterbeer & themed café menu</li>
+            <li>🎁 Special magical giveaways</li>
+          </ul>
+          <button onclick="openReserveModal('event3')" class="inline-flex items-center bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-6 py-3 rounded-full shadow-md transition">
+            Save Your Spot
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserve Modal -->
+  <div id="reserveModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+    <div class="bg-white rounded-lg p-6 w-full max-w-md relative">
+      <h3 class="text-2xl font-semibold mb-4 text-center">Reserve Your Seat</h3>
+      <form id="reserveForm" class="space-y-3">
+        <input id="reserveName" type="text" placeholder="Your name" class="w-full px-4 py-2 border rounded" required />
+        <input id="reserveEmail" type="email" placeholder="Your email" class="w-full px-4 py-2 border rounded" required />
+        <div class="flex space-x-3">
+          <button type="submit" class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-white py-2 rounded font-semibold">Reserve</button>
+          <button id="cancelReserve" type="button" class="flex-1 bg-gray-200 hover:bg-gray-300 py-2 rounded">Cancel</button>
+        </div>
+      </form>
+      <button id="closeModal" class="absolute top-3 right-4 text-gray-600 text-2xl leading-none">&times;</button>
+    </div>
+  </div>
+
+  <!--footer-->
+    <footer class="bg-[#3d2b1f] text-[#EFE1D1] py-6 px-4 text-sm">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+        <!-- Contact Info -->
+        <div>
+          <h4 class="font-bold text-lg mb-2">Chapters & Coffee</h4>
+          <p>C-27, Rosewood Lane</p>
+          <p>Saket Community Market,</p>
+          <p>New Delhi - 110017</p>
+          <p>+91 98765 43210</p>
+          <p>
+            <a href="mailto:chaptersandcoffeecafe@gmail.com" class="hover:underline">
+              chaptersandcoffeecafe@gmail.com
+            </a>
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+          <ul class="space-y-1">
+            <li><a href="menu.html" class="hover:underline">Menu</a></li>
+            <li><a href="event.html" class="hover:underline">Events</a></li>
+            <li><a href="contact.html" class="hover:underline">Contact</a></li>
+            <li><a href="faq.html" class="hover:underline">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div>
+          <h4 class="font-bold text-lg mb-2">Follow Us</h4>
+          <p>
+            <a href="https://www.instagram.com/chapterscoffeecafe" target="_blank" class="hover:underline">
+              Instagram
+            </a>
+            <span class="mx-1">|</span>
+            <a href="https://www.facebook.com/profile.php?id=61578156358089" target="_blank" class="hover:underline">
+              Facebook
+            </a>
+          </p>
+        </div>
+      </div>
+      <p class="text-center mt-4 text-white">&copy; 2025 Chapters & Coffee. All rights reserved.</p>
+    </footer>
+
+  <script>
+
+    // ---------- Header show/hide ----------
+    const token = localStorage.getItem("token");
+    const loginLink = document.getElementById("loginLink");
+    const dashboardLink = document.getElementById("dashboardLink");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (token) {
+      loginLink.classList.add("hidden");
+      dashboardLink.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      // Try to fetch user info to prefill modal fields (optional)
+      fetch("http://localhost:5000/api/auth/me", {
+        headers: { "Authorization": "Bearer " + token }
+      })
+      .then(r => r.json())
+      .then(u => {
+        if (u && u.name) {
+          document.getElementById("reserveName").value = u.name;
+        }
+        if (u && u.email) {
+          document.getElementById("reserveEmail").value = u.email;
+        }
+      })
+      .catch(() => {
+        // ignore: /me might not exist, it's optional
+      });
+    } else {
+      loginLink.classList.remove("hidden");
+      dashboardLink.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    });
+
+    // ---------- Modal logic ----------
+    let currentEvent = null;
+    function openReserveModal(eventID) {
+      // require login
+      const tokenNow = localStorage.getItem("token");
+      if (!tokenNow) {
+        alert("You must be logged in to reserve your seat!");
+        window.location.href = "login.html";
+        return;
+      }
+      currentEvent = eventID;
+      document.getElementById("reserveModal").classList.remove("hidden");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("reserveModal").classList.add("hidden");
+    });
+    document.getElementById("cancelReserve").addEventListener("click", () => {
+      document.getElementById("reserveModal").classList.add("hidden");
+    });
+
+    // ---------- Submit reservation ----------
+    document.getElementById("reserveForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("reserveName").value.trim();
+      const email = document.getElementById("reserveEmail").value.trim();
+
+      if (!name || !email) {
+        alert("Both name and email are required.");
+        return;
+      }
+      const tokenNow = localStorage.getItem("token");
+      if (!tokenNow) {
+        alert("Session expired — please login again.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:5000/api/events/reserve", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + tokenNow
+          },
+          body: JSON.stringify({ name, email, eventID: currentEvent })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert(data.message || "Reservation successful!");
+          document.getElementById("reserveModal").classList.add("hidden");
+        } else {
+          alert("Error: " + (data.message || "Reservation failed"));
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Something went wrong while reserving. Check server console.");
+      }
+    });
+  </script>
+</body>
+</html>

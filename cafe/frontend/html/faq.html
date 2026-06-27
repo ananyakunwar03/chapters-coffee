@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ - Chapters & Coffee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="shortcut icon" href="../assests/favicon.ico" />
+</head>
+
+<body class="bg-white text-gray-800 font-sans">
+
+  <!-- Header with login/dashboard toggle -->
+  <header class="flex items-center justify-between px-6 py-4 bg-[#3d2b1f] shadow-md sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-[#EFE1D1]">Chapters & Coffee</h1>
+    <nav class="space-x-6 text-sm text-[#EFE1D1] font-semibold">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+
+      <!-- Dashboard link (visible only when logged in) -->
+      <a href="dashboard.html" id="dashboardLink" class="hidden">Dashboard</a>
+
+      <a href="event.html">Event</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+
+      <!-- Login link (visible only when not logged in) -->
+      <a href="login.html" id="loginLink" class="px-3 py-1 bg-[#EFE1D1] text-[#3d2b1f] rounded-lg hover:bg-[#d9c4a9]">Login</a>
+
+      <!-- Logout button (visible only when logged in) -->
+      <button id="logoutBtn" class="hidden bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-1 rounded-full transition">Logout</button>
+    </nav>
+  </header>
+
+  <!-- FAQ Section -->
+  <section class="py-16 px-6 max-w-4xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-10">
+      Frequently Asked Questions
+    </h2>
+
+    <div class="space-y-6">
+      <div>
+        <h3 class="font-semibold text-lg">What are your opening hours?</h3>
+        <p>We are open daily from 9:00 AM to 9:00 PM.</p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg">
+          Do you offer vegan or gluten-free options?
+        </h3>
+        <p>
+          Yes, we have a selection of vegan and gluten-free items available.
+          Just ask our team!
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg">Can I host events at your café?</h3>
+        <p>
+          We'd love to host your small gatherings! Please contact us to check
+          availability and details.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg">Is Wi-Fi available?</h3>
+        <p>
+          Yes, we offer free Wi-Fi to all our customers. Just ask for the
+          password at the counter.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#3d2b1f] text-[#EFE1D1] py-6 px-4 text-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+      <!-- Contact Info -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Chapters & Coffee</h4>
+        <p>C-27, Rosewood Lane</p>
+        <p>Saket Community Market,</p>
+        <p>New Delhi - 110017</p>
+        <p>+91 98765 43210</p>
+        <p>
+          <a href="mailto:chaptersandcoffeecafe@gmail.com" class="hover:underline">
+            chaptersandcoffeecafe@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+        <ul class="space-y-1">
+          <li><a href="menu.html" class="hover:underline">Menu</a></li>
+          <li><a href="event.html" class="hover:underline">Events</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+          <li><a href="faq.html" class="hover:underline">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Follow Us</h4>
+        <p>
+          <a href="https://www.instagram.com/chapterscoffeecafe" target="_blank" class="hover:underline">
+            Instagram
+          </a>
+          <span class="mx-1">|</span>
+          <a href="https://www.facebook.com/profile.php?id=61578156358089" target="_blank" class="hover:underline">
+            Facebook
+          </a>
+        </p>
+      </div>
+    </div>
+    <p class="text-center mt-4 text-white">&copy; 2025 Chapters & Coffee. All rights reserved.</p>
+  </footer>
+
+  <!-- JS for login/dashboard toggle -->
+  <script>
+    const token = localStorage.getItem("token");
+    const loginLink = document.getElementById("loginLink");
+    const dashboardLink = document.getElementById("dashboardLink");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (token) {
+      loginLink.classList.add("hidden");        // Hide Login
+      dashboardLink.classList.remove("hidden"); // Show Dashboard
+      logoutBtn.classList.remove("hidden");     // Show Logout
+    } else {
+      loginLink.classList.remove("hidden");     // Show Login
+      dashboardLink.classList.add("hidden");    // Hide Dashboard
+      logoutBtn.classList.add("hidden");        // Hide Logout
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+
+</html>

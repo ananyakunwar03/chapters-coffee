@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Chapters & Coffee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="shortcut icon" href="../assests/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400&display=swap"
+    rel="stylesheet" />
+  <style>
+    .font-poppins { font-family: "Poppins", sans-serif; }
+    .font-roboto { font-family: "Roboto", sans-serif; }
+
+    .overlay {
+      background: rgba(90, 55, 40, 0.6);
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      z-index: 1;
+      position: relative;
+    }
+
+    .chapter-bg {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 40px;
+      border-radius: 12px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .beverages-bg { background-image: url("../assests/coffee2.img.jpeg"); }
+    .light-bites { background-image: url("../assests/nachosimg.jpeg"); }
+    .healthy-reads { background-image: url("../assests/fruitplatter.img.jpeg"); }
+    .sweet-ending { background-image: url("../assests/brownie.img.jpeg"); }
+    .bonus-chapter { background-image: url("../assests/masala chai + avacado toast.jpeg"); }
+    .extras { background-image: url("../assests/almond milk.jpeg"); }
+  </style>
+</head>
+
+<body class="bg-[#f9f3ef] text-[#3d2b1f]">
+  <!-- Header -->
+  <header class="flex items-center justify-between px-6 py-4 bg-[#3d2b1f] shadow-md sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-[#EFE1D1]">Chapters & Coffee</h1>
+    <nav class="space-x-6 text-sm text-[#EFE1D1] font-semibold flex items-center">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="dashboard.html" id="dashboardLink" class="hidden">Dashboard</a>
+      <a href="event.html">Event</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+
+      <!-- Toggle Login/Logout -->
+      <a href="login.html" id="loginLink"
+        class="bg-[#EFE1D1] text-[#3d2b1f] px-3 py-1 rounded-lg hover:bg-[#c49a6c] hover:text-white transition">
+        Login
+      </a>
+      <button id="logoutBtn"
+        class="hidden bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-1 rounded-full transition">
+        Logout
+      </button>
+    </nav>
+  </header>
+
+  <!-- Menu Section -->
+  <section class="py-8 px-6">
+    <h2 class="text-5xl font-bold font-poppins text-center mb-3">Our Menu</h2>
+    <h2 class="text-3xl font-bold font-poppins text-center mb-9">"Your next chapter starts here"</h2>
+
+    <div id="menu-container" class="max-w-7xl mx-auto space-y-14">
+      <!-- Dynamic content will be inserted here -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#3d2b1f] text-[#EFE1D1] py-6 px-4 text-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+      <!-- Contact Info -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Chapters & Coffee</h4>
+        <p>C-27, Rosewood Lane</p>
+        <p>Saket Community Market,</p>
+        <p>New Delhi - 110017</p>
+        <p>+91 98765 43210</p>
+        <p>
+          <a href="mailto:chaptersandcoffeecafe@gmail.com" class="hover:underline">
+            chaptersandcoffeecafe@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+        <ul class="space-y-1">
+          <li><a href="menu.html" class="hover:underline">Menu</a></li>
+          <li><a href="event.html" class="hover:underline">Events</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+          <li><a href="faq.html" class="hover:underline">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div>
+        <h4 class="font-bold text-lg mb-2">Follow Us</h4>
+        <p>
+          <a href="https://www.instagram.com/chapterscoffeecafe" target="_blank" class="hover:underline">
+            Instagram
+          </a>
+          <span class="mx-1">|</span>
+          <a href="https://www.facebook.com/profile.php?id=61578156358089" target="_blank" class="hover:underline">
+            Facebook
+          </a>
+        </p>
+      </div>
+    </div>
+    <p class="text-center mt-4 text-white">&copy; 2025 Chapters & Coffee. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ---------- Load Menu ----------
+    async function loadMenu() {
+      try {
+        const res = await fetch("http://localhost:5000/api/menu");
+        const menuItems = await res.json();
+
+        const container = document.getElementById("menu-container");
+        container.innerHTML = "";
+
+        // Map category to background class
+        const categoryBg = {
+          "Beverages": "beverages-bg",
+          "Light Bites": "light-bites",
+          "Healthy Reads": "healthy-reads",
+          "Sweet Ending": "sweet-ending",
+          "Bonus Chapter": "bonus-chapter",
+          "Extras": "extras"
+        };
+
+        // Group items by category
+        const categories = {};
+        menuItems.forEach(item => {
+          if (!categories[item.category]) categories[item.category] = [];
+          categories[item.category].push(item);
+        });
+
+        for (const [category, items] of Object.entries(categories)) {
+          const chapterDiv = document.createElement("div");
+          chapterDiv.classList.add(categoryBg[category], "chapter-bg");
+
+          chapterDiv.innerHTML = `
+            <div class="overlay">
+              <h3 class="text-5xl font-semibold mb-4 font-poppins">📖 ${category}</h3>
+              <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 font-roboto mb-18 text-xl">
+                ${items.map(item => `<li>${item.name} - ₹${item.price}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+          container.appendChild(chapterDiv);
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById("menu-container").innerHTML =
+          `<p class="text-center text-red-600">Failed to load menu. Please try again later.</p>`;
+      }
+    }
+    loadMenu();
+
+    // ---------- Header toggle ----------
+    const token = localStorage.getItem("token");
+    const loginLink = document.getElementById("loginLink");
+    const dashboardLink = document.getElementById("dashboardLink");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (token) {
+      loginLink.classList.add("hidden");
+      dashboardLink.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+    } else {
+      loginLink.classList.remove("hidden");
+      dashboardLink.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
